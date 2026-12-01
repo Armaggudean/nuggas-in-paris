@@ -48,10 +48,10 @@ function ProductCard({ product }: { product: Product }) {
 export default function ProductSection() {
   return (
     <section id="pengenalan-produk">
-      <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-chili-700">
+      <p className="eyebrow mb-3">
         <i className="fa-solid fa-book-open" aria-hidden="true" />
         <span>Pengenalan Produk Utama</span>
-      </div>
+      </p>
       <h2 className="font-editorial mb-3 text-2xl font-bold text-stone-900 sm:text-3xl">
         Ayam Geprek Segar Buatan Tangan untuk Warga & Mahasiswa Poltekba
       </h2>

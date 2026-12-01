@@ -1,10 +1,14 @@
-// Keep the matching image files in public/ and update their paths here.
+const cdn = (id: string) =>
+  `https://cdn.builder.io/api/v1/image/assets%2Fee8042874e7d45bea2d0ccea3886d77b%2F${id}?format=webp&width=800&height=1200`;
+
 export const photos = {
-  productOne: "/WhatsApp Image 2026-11-26 at 06.11.22 (1)_2.jpeg",
-  productTwo: "/WhatsApp Image 2026-11-26 at 06.11.22_2.jpeg",
-  sambalHijau: "/WhatsApp Image 2026-11-26 at 06.41.33.jpeg",
-  sambalKocak: "/WhatsApp Image 2026-11-26 at 06.41.33 (1).jpeg",
-  sambalBawang: "/WhatsApp Image 2026-11-26 at 06.41.32.jpeg",
+  hero: cdn("08d6452433d44a0ea507769705ed4310"),
+  locationBanner: "/phone-ui-cropped.png",
+  productOne: cdn("e58e027a9dbf4bd69a78ab0f974cbce3"),
+  productTwo: cdn("88005197974c47b09d44fbd0e8e24698"),
+  sambalHijau: cdn("f605a743d1fc4f2cbf33f67b713245b4"),
+  sambalKocak: cdn("424c67beb8db42079e13d84f92dddcfd"),
+  sambalBawang: cdn("b8aea10d3fc04404aeedf3fdd3ea0ef7"),
 } as const;
 
 export const navigationLinks = [

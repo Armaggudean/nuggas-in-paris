@@ -26,11 +26,9 @@ function getCurrentPage(): PagePath {
 
 function PageTitle({ children }: { children: React.ReactNode }) {
   return (
-    <header className="mb-8">
-      <p className="mb-2 text-xs font-bold uppercase tracking-wider text-chili-700">
-        Ayam Geprek Depan Poltekba
-      </p>
-      <h1 className="font-editorial text-3xl font-bold text-stone-900 sm:text-4xl">
+    <header className="mb-10 border-b border-stone-200 pb-8">
+      <p className="eyebrow mb-3">Ayam Geprek Depan Poltekba</p>
+      <h1 className="font-editorial text-3xl font-bold text-stone-900 sm:text-5xl">
         {children}
       </h1>
     </header>

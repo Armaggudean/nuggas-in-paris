@@ -1,4 +1,4 @@
-import { sambals, type Sambal } from "../data/siteContent";
+import { sambalSummaries, sambals, type Sambal } from "../data/siteContent";
 
 function SambalCard({ sambal }: { sambal: Sambal }) {
   return (
@@ -38,10 +38,10 @@ function SambalCard({ sambal }: { sambal: Sambal }) {
 export default function SambalSection() {
   return (
     <section id="tiga-sambal">
-      <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-chili-700">
+      <p className="eyebrow mb-3">
         <i className="fa-solid fa-pepper-hot" aria-hidden="true" />
         <span>Karakter 3 Racikan Sambal Kami</span>
-      </div>
+      </p>
       <h2 className="font-editorial mb-3 text-2xl font-bold text-stone-900 sm:text-3xl">
         Sambal Hijau, Sambal Ayam Kocak, dan Sambal Bawang
       </h2>
@@ -55,6 +55,25 @@ export default function SambalSection() {
           <SambalCard key={sambal.title} sambal={sambal} />
         ))}
       </div>
+      <section className="mt-10 rounded-2xl border border-orange-100 bg-white p-6 shadow-sm">
+        <h3 className="font-editorial mb-3 text-lg font-bold text-stone-900">
+          Ringkasan 3 Sambal Kami
+        </h3>
+        <ul className="space-y-3 text-sm text-stone-600">
+          {sambalSummaries.map((sambal) => (
+            <li className="flex items-start gap-2.5" key={sambal.name}>
+              <span
+                aria-hidden="true"
+                className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${sambal.color}`}
+              />
+              <div>
+                <strong className="text-stone-900">{sambal.name}</strong>{" "}
+                {sambal.description}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
     </section>
   );
 }

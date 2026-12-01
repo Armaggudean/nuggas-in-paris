@@ -5,7 +5,7 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-orange-100 bg-white/95 shadow-sm backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-stone-200/70 bg-[#faf6f0]/90 backdrop-blur-md">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between sm:h-20">
           <a className="group flex items-center gap-3" href="/">
@@ -31,7 +31,7 @@ export default function Header() {
           >
             {navigationLinks.map((link) => (
               <a
-                className="transition-colors hover:text-chili-700"
+                className="nav-link transition-colors hover:text-chili-700"
                 href={link.href}
                 key={link.href}
               >

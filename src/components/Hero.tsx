@@ -9,7 +9,7 @@ export default function Hero() {
       <div
         aria-hidden="true"
         className="absolute inset-0 scale-105 bg-cover bg-center opacity-70"
-        style={{ backgroundImage: `url("${photos.productOne}")` }}
+        style={{ backgroundImage: `url("${photos.hero}")` }}
       />
       <div className="hero-overlay absolute inset-0" />
 
@@ -39,14 +39,14 @@ export default function Hero() {
 
           <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             <a
-              className="inline-flex items-center gap-2 rounded-xl bg-chili-600 px-6 py-3.5 font-semibold text-white shadow-lg transition-all hover:bg-chili-700"
+              className="inline-flex items-center gap-2 rounded-full bg-chili-600 px-6 py-3.5 font-semibold text-white shadow-lg shadow-chili-900/30 transition-all hover:-translate-y-0.5 hover:bg-chili-700"
               href="#pengenalan-produk"
             >
               <i className="fa-solid fa-utensils" aria-hidden="true" />
               <span>Kenali Produk Kami</span>
             </a>
             <a
-              className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3.5 font-semibold text-white backdrop-blur-sm transition-all hover:bg-white/20"
+              className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3.5 font-semibold text-white backdrop-blur-sm transition-all hover:bg-white/20"
               href="#alamat-lapak"
             >
               <i
