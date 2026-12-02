@@ -1,8 +1,20 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { navigationLinks } from "../data/siteContent";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [darkMode, setDarkMode] = useState(() => {
+    const savedTheme = localStorage.getItem("theme");
+    return savedTheme
+      ? savedTheme === "dark"
+      : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", darkMode);
+    document.documentElement.style.colorScheme = darkMode ? "dark" : "light";
+    localStorage.setItem("theme", darkMode ? "dark" : "light");
+  }, [darkMode]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-stone-200/70 bg-[#faf6f0]/90 backdrop-blur-md">
@@ -40,18 +52,35 @@ export default function Header() {
             ))}
           </nav>
 
-          <button
-            aria-expanded={menuOpen}
-            aria-label={menuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
-            className="rounded-lg p-2.5 text-stone-700 hover:bg-orange-50 focus:outline-none md:hidden"
-            onClick={() => setMenuOpen((open) => !open)}
-            type="button"
-          >
-            <i
-              className={`fa-solid ${menuOpen ? "fa-xmark" : "fa-bars"} text-xl`}
-              aria-hidden="true"
-            />
-          </button>
+          <div className="flex items-center gap-1">
+            <button
+              aria-label={
+                darkMode ? "Aktifkan mode terang" : "Aktifkan mode gelap"
+              }
+              aria-pressed={darkMode}
+              className="theme-toggle rounded-lg p-2.5 text-stone-700 hover:bg-orange-50 focus:outline-none"
+              onClick={() => setDarkMode((enabled) => !enabled)}
+              title={darkMode ? "Mode terang" : "Mode gelap"}
+              type="button"
+            >
+              <i
+                className={`fa-solid ${darkMode ? "fa-sun" : "fa-moon"} text-lg`}
+                aria-hidden="true"
+              />
+            </button>
+            <button
+              aria-expanded={menuOpen}
+              aria-label={menuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
+              className="rounded-lg p-2.5 text-stone-700 hover:bg-orange-50 focus:outline-none md:hidden"
+              onClick={() => setMenuOpen((open) => !open)}
+              type="button"
+            >
+              <i
+                className={`fa-solid ${menuOpen ? "fa-xmark" : "fa-bars"} text-xl`}
+                aria-hidden="true"
+              />
+            </button>
+          </div>
         </div>
       </div>
 
